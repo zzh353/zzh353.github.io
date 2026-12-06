@@ -5155,7 +5155,61 @@ No matching component was found for:
 </head>
 
 <body>
-  <div id="root"></div>
+  
+<div id="ask" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(70% 50% at 50% 30%, #3a0d1a 0%, #1a0509 55%, #0b0205 100%);font-family:'Songti SC','STSong',Georgia,serif;color:#fff;">
+  <div style="width:min(92vw,360px);padding:28px 24px 24px;border:1px solid rgba(232,192,121,.45);border-radius:6px;
+    background:linear-gradient(165deg,rgba(38,16,24,.96),rgba(18,7,12,.97));box-shadow:0 30px 70px rgba(0,0,0,.7);">
+    <p style="margin:0 0 6px;font-size:10px;letter-spacing:.5em;text-align:center;color:rgba(232,192,121,.75);">BIRTHDAY</p>
+    <h1 style="margin:0 0 22px;font-size:22px;font-weight:400;letter-spacing:.16em;text-align:center;color:#f5e2bd;">今天是谁过生日</h1>
+    <label style="display:block;margin-bottom:14px;">
+      <span style="display:block;font-size:11px;letter-spacing:.2em;color:rgba(232,192,121,.8);margin-bottom:6px;">TA 的名字</span>
+      <input id="ask-name" placeholder="比如 小美" autocomplete="off"
+        style="width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;font-family:inherit;color:#fff;
+        background:rgba(255,255,255,.06);border:1px solid rgba(232,192,121,.35);border-radius:4px;outline:none;">
+    </label>
+    <label style="display:block;margin-bottom:14px;">
+      <span style="display:block;font-size:11px;letter-spacing:.2em;color:rgba(232,192,121,.8);margin-bottom:6px;">今年几岁</span>
+      <input id="ask-age" type="number" inputmode="numeric" placeholder="比如 25"
+        style="width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;font-family:inherit;color:#fff;
+        background:rgba(255,255,255,.06);border:1px solid rgba(232,192,121,.35);border-radius:4px;outline:none;">
+    </label>
+    <label style="display:block;margin-bottom:20px;">
+      <span style="display:block;font-size:11px;letter-spacing:.2em;color:rgba(232,192,121,.8);margin-bottom:6px;">你的名字（落款）</span>
+      <input id="ask-from" placeholder="比如 大壮" autocomplete="off"
+        style="width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;font-family:inherit;color:#fff;
+        background:rgba(255,255,255,.06);border:1px solid rgba(232,192,121,.35);border-radius:4px;outline:none;">
+    </label>
+    <button id="ask-go" style="width:100%;padding:14px;font-size:15px;letter-spacing:.3em;text-indent:.3em;font-family:inherit;
+      color:#2a1a05;background:linear-gradient(180deg,#fff8de,#f6dc9c 45%,#d9b45b);border:0;border-radius:999px;cursor:pointer;">
+      开 始
+    </button>
+    <p style="margin:14px 0 0;font-size:10.5px;line-height:1.7;text-align:center;color:rgba(255,225,200,.4);">名字和岁数会直接写进页面，不用改代码</p>
+  </div>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var box=document.getElementById('ask');
+  if(q.get('name')){ box.remove(); return; }
+  var n=document.getElementById('ask-name'), a=document.getElementById('ask-age'), f=document.getElementById('ask-from');
+  try{ n.value=localStorage.getItem('bname')||''; f.value=localStorage.getItem('bfrom')||''; }catch(e){}
+  function go(){
+    var name=(n.value||'').trim();
+    if(!name){ n.focus(); n.style.borderColor='#e35b6b'; return; }
+    var age=(a.value||'').trim();
+    var from=(f.value||'').trim();
+    try{ localStorage.setItem('bname',name); localStorage.setItem('bfrom',from); }catch(e){}
+    var p=new URLSearchParams(); p.set('lang','zh'); p.set('rel','friend'); p.set('name',name);
+    if(age) p.set('age',age); if(from) p.set('sender',from);
+    location.href='?'+p.toString();
+  }
+  document.getElementById('ask-go').addEventListener('click',go);
+  [n,a,f].forEach(function(el){ el.addEventListener('keydown',function(e){ if(e.key==='Enter') go(); }); });
+})();
+</script>
+
+<div id="root"></div>
 
   <!-- Crawlable Semantic Fallback for Non-JS Search Engine Bots -->
   <noscript>
